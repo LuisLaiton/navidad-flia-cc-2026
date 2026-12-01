@@ -1,0 +1,587 @@
+
+/* ==========================================
+   PANEL ADMINISTRATIVO
+========================================== */
+
+import { db, auth } from "./firebase.js";
+
+import {
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+    collection,
+    getDocs,
+    doc,
+    getDoc,
+    writeBatch,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+import {
+    showMessage,
+    toggleVisibility,
+    formatDate
+} from "./utils.js";
+
+// Elementos del DOM
+const loginForm = document.getElementById("adminLoginForm");
+const emailInput = document.getElementById("adminEmail");
+const passwordInput = document.getElementById("adminPassword");
+const loginMessage = document.getElementById("loginMessage");
+
+const dashboardSection = document.getElementById("dashboardSection");
+const logoutButton = document.getElementById("logoutButton");
+
+const totalParticipants = document.getElementById("totalParticipants");
+const totalChristmas = document.getElementById("totalChristmas");
+const totalMonopoly = document.getElementById("totalMonopoly");
+
+const christmasTable = document.getElementById("christmasTable");
+const monopolyTable = document.getElementById("monopolyTable");
+
+// ==========================================
+// INICIAR SESIÓN
+// ==========================================
+
+loginForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    loginMessage.classList.add("hidden");
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    try {
+
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+    } catch (error) {
+
+        console.error("Error de autenticación:", error);
+
+        showMessage(
+            loginMessage,
+            "Correo electrónico o contraseña incorrectos.",
+            "error"
+        );
+
+    }
+
+});
+
+// ==========================================
+// CERRAR SESIÓN
+// ==========================================
+
+logoutButton.addEventListener("click", async (event) => {
+
+    event.preventDefault();
+
+    console.log("Clic en cerrar sesión");
+
+    try {
+
+        await signOut(auth);
+
+        console.log("Sesión cerrada correctamente");
+
+    } catch (error) {
+
+        console.error("Error al cerrar sesión:", error);
+
+        alert("No fue posible cerrar la sesión: " + error.message);
+
+    }
+
+});
+
+
+// ==========================================
+// CONTROLAR ESTADO DE AUTENTICACIÓN
+// ==========================================
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (user) {
+
+        toggleVisibility(loginForm, false);
+        toggleVisibility(dashboardSection, true);
+
+        await loadParticipants();
+        await checkDrawStatus();
+
+    } else {
+
+        toggleVisibility(loginForm, true);
+        toggleVisibility(dashboardSection, false);
+
+    }
+
+});
+
+// ==========================================
+// CARGAR PARTICIPANTES
+// ==========================================
+
+async function loadParticipants() {
+
+    try {
+
+        const participantsRef = collection(db, "participants");
+        const snapshot = await getDocs(participantsRef);
+
+        const participants = snapshot.docs.map(document => ({
+            id: document.id,
+            ...document.data()
+        }));
+
+        // Separar participantes por actividad
+        const christmasParticipants = participants.filter(
+            participant =>
+                participant.actividades?.includes("amigo_navideno")
+        );
+
+        const monopolyParticipants = participants.filter(
+            participant =>
+                participant.actividades?.includes("monopoly")
+        );
+
+        // Actualizar estadísticas
+        totalParticipants.textContent = participants.length;
+        totalChristmas.textContent = christmasParticipants.length;
+        totalMonopoly.textContent = monopolyParticipants.length;
+
+        // Actualizar tablas
+        renderTable(christmasTable, christmasParticipants);
+        renderTable(monopolyTable, monopolyParticipants);
+
+    } catch (error) {
+
+        console.error("Error al cargar participantes:", error);
+
+        alert(
+            "No fue posible cargar los participantes. Verifique los permisos de Firestore."
+        );
+
+    }
+
+}
+
+// ==========================================
+// MOSTRAR TABLAS
+// ==========================================
+
+function renderTable(tableElement, participants) {
+
+    const tbody = tableElement.tagName === "TBODY"
+        ? tableElement
+        : tableElement.querySelector("tbody");
+
+    if (!tbody) {
+        console.error("No se encontró el cuerpo de la tabla.");
+        return;
+    }
+
+    tbody.replaceChildren();
+
+    if (participants.length === 0) {
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 3;
+        cell.textContent = "No hay participantes registrados.";
+
+        row.appendChild(cell);
+        tbody.appendChild(row);
+
+        return;
+    }
+
+    participants.forEach(participant => {
+
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = participant.nombre || "Sin nombre";
+
+        const phoneCell = document.createElement("td");
+        phoneCell.textContent = participant.celular || "Sin celular";
+
+        const dateCell = document.createElement("td");
+        dateCell.textContent = formatDate(participant.fechaRegistro);
+
+        row.append(nameCell, phoneCell, dateCell);
+        tbody.appendChild(row);
+
+    });
+
+}
+
+
+/* ==========================================
+   SORTEO AMIGO NAVIDEÑO
+========================================== */
+
+const drawButton = document.getElementById("drawButton");
+const drawStatus = document.getElementById("drawStatus");
+const drawMessage = document.getElementById("drawMessage");
+const assignmentsTable = document.getElementById("assignmentsTable");
+
+const EVENT_ID = "amigo-navideno-2026";
+
+// Cierre de inscripciones: 6 de diciembre,
+// 11:59:59 p. m., hora de Colombia.
+const REGISTRATION_CLOSE = new Date(
+    "2026-12-07T00:00:00-05:00"
+);
+
+// ==========================================
+// GENERAR ASIGNACIONES ALEATORIAS
+// ==========================================
+
+function generateDraw(participants) {
+
+    const receivers = [...participants];
+
+    // Algoritmo de Sattolo:
+    // genera un ciclo aleatorio sin autoasignaciones.
+    for (let i = receivers.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * i);
+
+        [receivers[i], receivers[j]] =
+            [receivers[j], receivers[i]];
+
+    }
+
+    return participants.map((participant, index) => ({
+        participant,
+        receiver: receivers[index]
+    }));
+
+}
+
+// ==========================================
+// VERIFICAR ESTADO DEL SORTEO
+// ==========================================
+
+async function checkDrawStatus() {
+
+    try {
+
+        const eventRef = doc(
+            db,
+            "eventControl",
+            EVENT_ID
+        );
+
+        const eventSnapshot = await getDoc(eventRef);
+
+        if (eventSnapshot.exists()) {
+
+            const event = eventSnapshot.data();
+
+            if (event.estado === "sorteo_realizado") {
+
+                drawStatus.textContent = "Sorteo realizado";
+                drawButton.disabled = true;
+
+                await loadAssignments();
+
+                return;
+            }
+
+        }
+
+        drawStatus.textContent = "Sorteo pendiente";
+
+        const now = new Date();
+
+        if (now < REGISTRATION_CLOSE) {
+
+            drawButton.disabled = true;
+
+            showMessage(
+                drawMessage,
+                "El sorteo estará disponible después del cierre de inscripciones: 6 de diciembre de 2026 a las 11:59 p. m.",
+                "error"
+            );
+
+        } else {
+
+            drawButton.disabled = false;
+
+            drawMessage.classList.add("hidden");
+
+        }
+
+    } catch (error) {
+
+        console.error("Error verificando sorteo:", error);
+
+        showMessage(
+            drawMessage,
+            "No fue posible verificar el estado del sorteo.",
+            "error"
+        );
+
+    }
+
+}
+
+// ==========================================
+// EJECUTAR SORTEO
+// ==========================================
+
+drawButton.addEventListener("click", async () => {
+
+    try {
+
+        drawButton.disabled = true;
+
+        // Validar fecha de cierre
+        if (new Date() < REGISTRATION_CLOSE) {
+
+            showMessage(
+                drawMessage,
+                "Todavía no se ha cerrado el periodo de inscripciones.",
+                "error"
+            );
+
+            return;
+        }
+
+        // Confirmar ejecución
+        const confirmed = confirm(
+            "AMIGO NAVIDEÑO 2026\n\n" +
+            "Se generarán las asignaciones definitivas.\n" +
+            "Cada participante recibirá una persona diferente.\n\n" +
+            "¿Desea realizar el sorteo?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        // Verificar si ya existe un sorteo
+        const eventRef = doc(
+            db,
+            "eventControl",
+            EVENT_ID
+        );
+
+        const eventSnapshot = await getDoc(eventRef);
+
+        if (eventSnapshot.exists() &&
+            eventSnapshot.data().estado === "sorteo_realizado") {
+
+            showMessage(
+                drawMessage,
+                "El sorteo ya fue realizado. No se puede ejecutar nuevamente.",
+                "error"
+            );
+
+            await checkDrawStatus();
+            return;
+        }
+
+        // Consultar participantes
+        const participantsSnapshot = await getDocs(
+            collection(db, "participants")
+        );
+
+        const participants = participantsSnapshot.docs
+            .map(document => ({
+                id: document.id,
+                ...document.data()
+            }))
+            .filter(participant =>
+                participant.actividades?.includes("amigo_navideno")
+            );
+
+        if (participants.length < 2) {
+
+            showMessage(
+                drawMessage,
+                "Se necesitan al menos dos participantes para realizar el sorteo.",
+                "error"
+            );
+
+            return;
+        }
+
+        // Verificar que no existan asignaciones anteriores
+        const assignmentsSnapshot = await getDocs(
+            collection(db, "assignments")
+        );
+
+        if (!assignmentsSnapshot.empty) {
+
+            showMessage(
+                drawMessage,
+                "Ya existen asignaciones registradas. No se realizará un nuevo sorteo.",
+                "error"
+            );
+
+            await checkDrawStatus();
+            return;
+        }
+
+        // Generar asignaciones
+        const assignments = generateDraw(participants);
+
+        // Verificación adicional
+        const valid = assignments.every(item =>
+            item.participant.id !== item.receiver.id
+        );
+
+        if (!valid) {
+            throw new Error("Se detectó una autoasignación.");
+        }
+
+        // Guardar todos los resultados en una operación por lotes
+        const batch = writeBatch(db);
+
+        const drawDate = serverTimestamp();
+
+        assignments.forEach(({ participant, receiver }) => {
+
+            const assignmentRef = doc(
+                db,
+                "assignments",
+                participant.id
+            );
+
+            batch.set(assignmentRef, {
+                codigo: participant.id,
+                nombreParticipante: participant.nombre,
+                nombreAsignado: receiver.nombre,
+                fechaSorteo: drawDate,
+                estado: "activo"
+            });
+
+        });
+
+        // Registrar el estado del evento
+        batch.set(eventRef, {
+            eventId: EVENT_ID,
+            nombre: "Navidad Flia_CC 2026",
+            estado: "sorteo_realizado",
+            totalParticipantes: participants.length,
+            fechaEjecucion: drawDate,
+            ejecutadoPor: auth.currentUser.uid
+        });
+
+        // Guardar todo conjuntamente
+        await batch.commit();
+
+        showMessage(
+            drawMessage,
+            "¡Sorteo realizado correctamente! Se generaron " +
+            assignments.length +
+            " asignaciones.",
+            "success"
+        );
+
+        drawStatus.textContent = "Sorteo realizado";
+
+        await loadAssignments();
+
+    } catch (error) {
+
+        console.error("Error ejecutando sorteo:", error);
+
+        showMessage(
+            drawMessage,
+            "No fue posible completar el sorteo: " + error.message,
+            "error"
+        );
+
+    } finally {
+
+        await checkDrawStatus();
+
+    }
+
+});
+
+// ==========================================
+// CONSULTAR ASIGNACIONES
+// ==========================================
+
+async function loadAssignments() {
+
+    try {
+
+        const snapshot = await getDocs(
+            collection(db, "assignments")
+        );
+
+        const assignments = snapshot.docs.map(document => ({
+            id: document.id,
+            ...document.data()
+        }));
+
+        const tbody = assignmentsTable.tagName === "TBODY"
+            ? assignmentsTable
+            : assignmentsTable.querySelector("tbody");
+
+        if (!tbody) return;
+
+        tbody.replaceChildren();
+
+        if (assignments.length === 0) {
+
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 2;
+            cell.textContent = "Todavía no hay asignaciones.";
+
+            row.appendChild(cell);
+            tbody.appendChild(row);
+
+            return;
+        }
+
+        assignments.sort((a, b) =>
+            (a.nombreParticipante || "").localeCompare(
+                b.nombreParticipante || "",
+                "es"
+            )
+        );
+
+        assignments.forEach(assignment => {
+
+            const row = document.createElement("tr");
+
+            const participantCell = document.createElement("td");
+            participantCell.textContent =
+                assignment.nombreParticipante || "Sin nombre";
+
+            const receiverCell = document.createElement("td");
+            receiverCell.textContent =
+                assignment.nombreAsignado || "Sin asignación";
+
+            row.append(participantCell, receiverCell);
+            tbody.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        console.error("Error cargando asignaciones:", error);
+
+    }
+
+}
+

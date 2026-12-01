@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración | Navidad Flia_CC</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="brand">🎄 Navidad Flia_CC</a>
+        <nav>
+            <a href="../index.html">Inicio</a>
+            <button type="button" id="logoutButton" class="btn btn-secondary">
+                Cerrar sesión
+            </button>
+        </nav>
+    </header>
+
+    <main class="container section">
+
+        <div class="section-heading">
+            <span class="eyebrow">GESTIÓN DEL EVENTO</span>
+            <h1>Panel administrativo</h1>
+            <p>Administración de Navidad Flia_CC 2026.</p>
+        </div>
+
+        <!-- Inicio de sesión -->
+        <section id="loginSection" class="form-card">
+            <h2>Acceso administrativo</h2>
+
+            <form id="adminLoginForm">
+
+                <div class="form-group">
+                    <label for="adminEmail">Correo electrónico</label>
+                    <input type="email" id="adminEmail" required placeholder="Administrador">
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">Contraseña</label>
+                    <input type="password" id="adminPassword" required placeholder="Ingrese su contraseña">
+                </div>
+
+                <div id="loginMessage" class="message hidden"></div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    Iniciar sesión
+                </button>
+            </form>
+        </section>
+
+        <!-- Panel de administración -->
+        <section id="dashboardSection" class="hidden">
+
+            <div class="dashboard-grid">
+
+                <article class="stat-card">
+                    <span>Participantes registrados</span>
+                    <strong id="totalParticipants">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Amigo Navideño</span>
+                    <strong id="totalChristmas">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Monopoly</span>
+                    <strong id="totalMonopoly">0</strong>
+                </article>
+
+            </div>
+
+            <!-- Amigo Navideño -->
+            <section class="admin-card">
+
+                <h2>🎁 Amigo Navideño</h2>
+
+                <p id="drawStatus" class="status-text">
+                    Estado: Pendiente
+                </p>
+
+                <button id="drawButton" class="btn btn-primary">
+                    Realizar sorteo
+                </button>
+
+                <div id="drawMessage" class="message hidden"></div>
+
+                <h3>Participantes inscritos</h3>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Celular</th>
+                                <th>Código</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="christmasTable">
+                            <tr>
+                                <td colspan="4">Sin información.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Resultados del sorteo</h3>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Participante</th>
+                                <th>Persona asignada</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assignmentsTable">
+                            <tr>
+                                <td colspan="2">Sin resultados.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Monopoly -->
+            <section class="admin-card">
+
+                <h2>🎲 Inscritos en Monopoly</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Celular</th>
+                                <th>Código</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monopolyTable">
+                            <tr>
+                                <td colspan="4">Sin información.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Navidad Flia_CC 2026</p>
+    </footer>
+
+    <script type="module" src="../js/admin.js"></script>
+</body>
+
+</html>

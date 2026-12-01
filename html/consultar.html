@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar resultado | Navidad Flia_CC</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="brand">🎄 Navidad Flia_CC</a>
+        <nav>
+            <a href="../index.html">Inicio</a>
+            <a href="admin.html">Administración</a>
+        </nav>
+    </header>
+
+    <main class="container section page-section">
+
+        <div class="section-heading">
+            <span class="eyebrow">AMIGO NAVIDEÑO 2026</span>
+            <h1>Descubra su Amigo Navideño</h1>
+            <p>
+                Ingrese el código que recibió durante su inscripción
+                para consultar a quién debe entregarle su regalo.
+            </p>
+        </div>
+
+        <section class="form-card">
+
+            <form id="consultForm">
+
+                <div class="form-group">
+                    <label for="codigo">Código de participación</label>
+                    <input type="text" id="codigo" name="codigo" placeholder="Ej. NV26-X8K92P" maxlength="20" required>
+                </div>
+
+                <div id="consultMessage" class="message hidden"></div>
+
+                <button type="submit" id="consultButton" class="btn btn-primary btn-full">
+                    Consultar resultado
+                </button>
+            </form>
+
+            <div id="resultPanel" class="result-card hidden">
+                <div class="success-icon">🎁</div>
+                <h2>¡Su Amigo Navideño es!</h2>
+
+                <p id="assignedName" class="assigned-name">
+                    Nombre del participante
+                </p>
+
+                <div class="gift-information">
+                    <p>Valor del regalo</p>
+                    <strong>$100.000 - $150.000 COP</strong>
+                </div>
+
+                <p class="form-note">
+                    Recuerde llevar su regalo para la celebración
+                    familiar de Navidad.
+                </p>
+            </div>
+
+        </section>
+
+        <div class="back-link">
+            <a href="../index.html">← Volver al inicio</a>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>Navidad Flia_CC 2026</p>
+    </footer>
+
+    <script type="module" src="../js/consulta.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+    match /databases/{database}/documents {
+
+        // =====================================
+        // PARTICIPANTES REALES
+        // =====================================
+
+        match /participants/{code} {
+
+            allow create: if
+                request.time < timestamp.date(2026, 12, 7)
+                    + duration.value(5, "h")
+                && request.resource.data.nombre is string
+                && request.resource.data.celular is string
+                && request.resource.data.codigo == code
+                && request.resource.data.actividades is list
+                && request.resource.data.fechaRegistro == request.time;
+
+            allow read: if request.auth != null
+                && request.auth.uid == "LbD4l4FVgjUoZx3QRA17TbDFcw12";
+
+            allow update, delete: if false;
+        }
+
+        // =====================================
+        // PARTICIPANTES DE PRUEBA
+        // =====================================
+
+        match /test_participants/{code} {
+
+            allow read: if request.auth != null
+                && request.auth.uid == "LbD4l4FVgjUoZx3QRA17TbDFcw12";
+
+            allow create, update, delete: if false;
+        }
+
+        // =====================================
+        // ASIGNACIONES REALES
+        // =====================================
+
+        match /assignments/{code} {
+
+            allow get: if code.matches(
+                'NV26-[A-HJ-NP-Z2-9]{8}'
+            );
+
+            allow list: if request.auth != null
+                && request.auth.uid == "LbD4l4FVgjUoZx3QRA17TbDFcw12";
+
+            allow create, update, delete: if request.auth != null
+                && request.auth.uid == "LbD4l4FVgjUoZx3QRA17TbDFcw12";
+        }
+
+        // =====================================
+        // ASIGNACIONES DE PRUEBA
+        // =====================================
+
+        match /test_assignments/{code} {
+
+            allow get: if false;
+
+            allow list, create, update, delete: if request.auth != null
+                && request.auth.uid == "LbD4l4FVgjUoZx3QRA17TbDFcw12";
+        }
+
+        // =====================================
+        // CONTROL DEL EVENTO REAL
+        // =====================================
+
+        match /eventControl/{eventId} {
+
+            allow read, write: if request.auth != null
+                && request.auth.uid == "LbD4l4FVgjUoZx3QRA17TbDFcw12";
+        }
+
+        // =====================================
+        // CONTROL DEL EVENTO DE PRUEBA
+        // =====================================
+
+        match /test_eventControl/{eventId} {
+
+            allow read, write: if request.auth != null
+                && request.auth.uid == "LbD4l4FVgjUoZx3QRA17TbDFcw12";
+        }
+    }
+}

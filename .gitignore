@@ -1,0 +1,17 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de Visual Studio Code
+.vscode/
+
+# Dependencias
+node_modules/
+
+# Variables de entorno y credenciales privadas
+.env
+.env.*
+!.env.example
+
+# Archivos temporales
+*.log

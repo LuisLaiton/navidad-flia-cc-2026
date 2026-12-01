@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Participa en las actividades de Navidad Flia_CC 2026.">
+    <title>Navidad Flia_CC 2026</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="brand">🎄 Navidad Flia_CC</a>
+        <nav>
+            <a href="html/consultar.html">Consultar resultado</a>
+            <a href="html/admin.html">Administración</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">NAVIDAD 2026</span>
+                <h1>Una Navidad para compartir</h1>
+                <p>
+                    Celebremos juntos. Regístrese y participe
+                    en nuestras actividades familiares.
+                </p>
+                <a href="#registro" class="btn btn-primary">
+                    Inscribirme
+                </a>
+            </div>
+        </section>
+
+        <section class="container section" id="actividades">
+            <div class="section-heading">
+                <span class="eyebrow">NUESTRAS ACTIVIDADES</span>
+                <h2>¿Cómo desea participar?</h2>
+                <p>Puede seleccionar una o ambas actividades.</p>
+            </div>
+
+            <div class="activities-grid">
+                <article class="activity-card">
+                    <div class="activity-icon">🎁</div>
+                    <h3>Amigo Navideño</h3>
+                    <p>
+                        Participe en nuestro intercambio de regalos
+                        y descubra quién será la persona a la que
+                        deberá sorprender esta Navidad.
+                    </p>
+                    <span class="activity-info">
+                        Regalo entre $100.000 y $150.000 COP
+                    </span>
+                </article>
+
+                <article class="activity-card">
+                    <div class="activity-icon">🎲</div>
+                    <h3>Juego de Monopoly</h3>
+                    <p>
+                        Registre su interés en participar en
+                        nuestra actividad familiar de Monopoly.
+                    </p>
+                    <span class="activity-info">
+                        Inscripción voluntaria
+                    </span>
+                </article>
+            </div>
+        </section>
+
+        <section class="container section registration-section" id="registro">
+            <div class="section-heading">
+                <span class="eyebrow">FORMULARIO DE INSCRIPCIÓN</span>
+                <h2>Registre sus datos</h2>
+                <p>
+                    Complete la información y seleccione
+                    las actividades en las que desea participar.
+                </p>
+            </div>
+
+            <form id="registrationForm" class="form-card">
+
+                <div class="form-group">
+                    <label for="nombre">Nombre completo *</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre completo"
+                        maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="celular">Número de celular *</label>
+                    <input type="tel" id="celular" name="celular" placeholder="Ej. 3001234567" maxlength="15" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Seleccione sus actividades *</label>
+
+                    <label class="option-card">
+                        <input type="checkbox" name="actividades" value="amigo_navideno">
+                        <span>
+                            <strong>🎁 Amigo Navideño</strong>
+                            <small>
+                                Deseo participar en el intercambio de regalos.
+                            </small>
+                        </span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="checkbox" name="actividades" value="monopoly">
+                        <span>
+                            <strong>🎲 Monopoly</strong>
+                            <small>
+                                Deseo inscribirme en el juego de Monopoly.
+                            </small>
+                        </span>
+                    </label>
+                </div>
+
+                <div id="formMessage" class="message hidden"></div>
+
+                <button type="submit" id="submitButton" class="btn btn-primary btn-full">
+                    Confirmar inscripción
+                </button>
+
+                <p class="form-note">
+                    Al registrarse recibirá un código único.
+                    Consérvelo para consultar su resultado de
+                    Amigo Navideño.
+                </p>
+            </form>
+
+            <div id="successPanel" class="success-card hidden">
+                <div class="success-icon">✓</div>
+                <h2>¡Inscripción exitosa!</h2>
+                <p>Su código de participación es:</p>
+
+                <div id="participantCode" class="participant-code">
+                    NV26-XXXXXX
+                </div>
+
+                <button type="button" id="copyCodeButton" class="btn btn-secondary">
+                    Copiar código
+                </button>
+
+                <p class="form-note">
+                    Guarde este código. Lo necesitará para consultar
+                    a quién debe entregarle su regalo.
+                </p>
+
+                <a href="html/consultar.html" class="btn btn-primary">
+                    Consultar mi resultado
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Navidad Flia_CC 2026</p>
+        <p>Una celebración para compartir en familia.</p>
+    </footer>
+
+    <script type="module" src="js/registro.js"></script>
+</body>
+
+</html>
