@@ -21,6 +21,36 @@
         </nav>
     </header>
 
+    <!-- Modal de información de Monopoly -->
+    <div id="monopolyModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button type="button" id="closeMonopolyModal" class="modal-close" aria-label="Cerrar">&times;</button>
+
+            <div class="activity-icon">🎲</div>
+
+            <h2>Participación en Monopoly</h2>
+
+            <p>
+                La participación en el juego de Monopoly tendrá un valor de
+                <strong>$200.000 COP por jugador</strong>.
+            </p>
+
+            <p>
+                La actividad se realizará con dinero real y se llevará a cabo
+                una premiación, cuyo valor dependerá de la cantidad total
+                de jugadores inscritos.
+            </p>
+
+            <p class="form-note">
+                La inscripción en esta actividad es voluntaria.
+            </p>
+
+            <button type="button" id="acceptMonopolyModal" class="btn btn-primary btn-full">
+                Entendido
+            </button>
+        </div>
+    </div>
+
     <main>
         <section class="hero">
             <div class="hero-content">
@@ -44,7 +74,7 @@
             </div>
 
             <div class="activities-grid">
-                <article class="activity-card">
+                <article class="activity-card" id="monopolyCard">
                     <div class="activity-icon">🎁</div>
                     <h3>Amigo Navideño</h3>
                     <p>

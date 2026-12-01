@@ -231,3 +231,38 @@ copyCodeButton.addEventListener("click", async () => {
     }
 
 });
+
+// Modal informativo de Monopoly
+const monopolyCheckbox = document.querySelector(
+    'input[name="actividades"][value="monopoly"]'
+);
+
+const monopolyModal = document.getElementById("monopolyModal");
+const closeMonopolyModal = document.getElementById("closeMonopolyModal");
+const acceptMonopolyModal = document.getElementById("acceptMonopolyModal");
+
+function openMonopolyModal() {
+    monopolyModal.classList.remove("hidden");
+}
+
+function closeModal() {
+    monopolyModal.classList.add("hidden");
+}
+
+// Mostrar mensaje cuando se seleccione Monopoly
+monopolyCheckbox.addEventListener("change", () => {
+    if (monopolyCheckbox.checked) {
+        openMonopolyModal();
+    }
+});
+
+// Cerrar mediante los botones
+closeMonopolyModal.addEventListener("click", closeModal);
+acceptMonopolyModal.addEventListener("click", closeModal);
+
+// Cerrar al hacer clic fuera del modal
+monopolyModal.addEventListener("click", (event) => {
+    if (event.target === monopolyModal) {
+        closeModal();
+    }
+});
