@@ -651,3 +651,226 @@ td {
         font-size: 25px;
     }
 }
+
+
+
+
+
+/* Lista de deseos */
+
+.wishlist-list {
+    display: grid;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.wishlist-item {
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.wishlist-item h3 {
+    margin: 0 0 12px;
+    color: #14532d;
+    font-size: 1.1rem;
+}
+
+.wishlist-item a {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #176b3a;
+    overflow-wrap: anywhere;
+}
+
+.wishlist-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.wishlist-item .btn {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+}
+
+#wishlistPanel .form-card {
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   13. LISTAS DE DESEOS PÚBLICAS
+===================================== */
+
+.wishlist-accordion {
+    display: grid;
+    gap: 12px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.wishlist-accordion-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(20, 50, 30, 0.04);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.wishlist-accordion-item:hover {
+    border-color: #b8d2c1;
+    box-shadow: var(--shadow);
+}
+
+/* Encabezado del participante */
+
+.wishlist-accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 22px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+
+.wishlist-accordion-header::-webkit-details-marker {
+    display: none;
+}
+
+.wishlist-accordion-header::before {
+    content: "+";
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #edf5ef;
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.wishlist-accordion-item[open] .wishlist-accordion-header::before {
+    content: "−";
+    background: var(--primary);
+    color: white;
+}
+
+.wishlist-accordion-header:hover {
+    background: #f8fbf8;
+}
+
+.wishlist-accordion-item[open] .wishlist-accordion-header {
+    background: #f5faf6;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Nombre y cantidad de regalos */
+
+.wishlist-accordion-header > span:first-of-type {
+    flex: 1;
+    min-width: 0;
+}
+
+.wishlist-count {
+    flex-shrink: 0;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #edf5ef;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Contenido desplegable */
+
+.wishlist-accordion-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 18px;
+    background: #fff;
+}
+
+.wishlist-accordion-content > .form-note {
+    grid-column: 1 / -1;
+    margin: 5px 0;
+    padding: 12px;
+    text-align: center;
+}
+
+/* Tarjetas individuales de regalos */
+
+.wishlist-accordion-content .wishlist-item {
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fbfcfb;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.wishlist-accordion-content .wishlist-item:hover {
+    border-color: #b8d2c1;
+    transform: translateY(-2px);
+}
+
+.wishlist-accordion-content .wishlist-item h3 {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.wishlist-accordion-content .wishlist-item a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.wishlist-accordion-content .wishlist-item a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+
+    .wishlist-accordion {
+        gap: 10px;
+    }
+
+    .wishlist-accordion-header {
+        padding: 15px;
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    .wishlist-count {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+
+    .wishlist-accordion-content {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .wishlist-accordion-content .wishlist-item {
+        padding: 14px;
+    }
+}

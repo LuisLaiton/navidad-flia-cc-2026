@@ -5,6 +5,62 @@ service cloud.firestore {
     match /databases/{database}/documents {
 
         // =====================================
+        // LISTAS DE DESEOS
+        // =====================================
+
+        match /wishlists/{code} {
+
+            // Consulta individual mediante código
+            allow get: if code.matches(
+                'NV26-[A-HJ-NP-Z2-9]{8}'
+            );
+
+            // Lectura pública de todas las listas
+            allow list: if true;
+
+            // Crear una lista
+            allow create: if
+                code.matches('NV26-[A-HJ-NP-Z2-9]{8}')
+                && request.resource.data.codigo == code
+                && request.resource.data.nombre is string
+                && request.resource.data.regalos is list
+                && request.resource.data.regalos.size() <= 30
+                && request.resource.data.actualizadoEn == request.time;
+
+            // Actualizar una lista
+            allow update: if
+                code.matches('NV26-[A-HJ-NP-Z2-9]{8}')
+                && request.resource.data.codigo == code
+                && request.resource.data.nombre is string
+                && request.resource.data.regalos is list
+                && request.resource.data.regalos.size() <= 30
+                && request.resource.data.actualizadoEn == request.time;
+
+            // No permitir eliminar listas
+            allow delete: if false;
+        }
+
+        // =====================================
+        // PARTICIPANTES PÚBLICOS
+        // =====================================
+
+        match /public_participants/{code} {
+
+            // Consulta individual mediante código
+            allow get: if code.matches(
+                'NV26-[A-HJ-NP-Z2-9]{8}'
+            );
+
+            // Lectura pública de todos los participantes
+            allow list: if true;
+
+            // Escritura exclusiva del administrador
+            allow create, update, delete: if
+                request.auth != null
+                && request.auth.uid == "LbD4l4FVgjUoZx3QRA17TbDFcw12";
+        }
+
+        // =====================================
         // PARTICIPANTES REALES
         // =====================================
 
@@ -19,6 +75,7 @@ service cloud.firestore {
                 && request.resource.data.actividades is list
                 && request.resource.data.fechaRegistro == request.time;
 
+            // Lectura exclusiva del administrador
             allow read: if request.auth != null
                 && request.auth.uid == "LbD4l4FVgjUoZx3QRA17TbDFcw12";
 
@@ -43,13 +100,16 @@ service cloud.firestore {
 
         match /assignments/{code} {
 
+            // Consulta individual mediante código
             allow get: if code.matches(
                 'NV26-[A-HJ-NP-Z2-9]{8}'
             );
 
+            // Listado exclusivo del administrador
             allow list: if request.auth != null
                 && request.auth.uid == "LbD4l4FVgjUoZx3QRA17TbDFcw12";
 
+            // Escritura exclusiva del administrador
             allow create, update, delete: if request.auth != null
                 && request.auth.uid == "LbD4l4FVgjUoZx3QRA17TbDFcw12";
         }

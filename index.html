@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Participa en las actividades de Navidad Flia_CC 2026.">
     <title>Navidad Flia_CC 2026</title>
-    <link rel="stylesheet" href="css/styles.css">
 
+    <link rel="stylesheet" href="css/styles.css">
     <link rel="icon" href="./assets/img/favicon.ico" sizes="any">
 </head>
 
@@ -17,7 +17,7 @@
         <a href="index.html" class="brand">🎄 Navidad Flia_CC</a>
         <nav>
             <a href="html/consultar.html">Consultar resultado</a>
-            <a href="html/admin.html">Administración</a>
+            <a href="html/deseos.html">Lista deseos</a>
         </nav>
     </header>
 
@@ -52,6 +52,8 @@
     </div>
 
     <main>
+
+        <!-- Presentación -->
         <section class="hero">
             <div class="hero-content">
                 <span class="eyebrow">NAVIDAD 2026</span>
@@ -66,6 +68,29 @@
             </div>
         </section>
 
+        <!-- Lista pública de deseos -->
+        <section class="container section" id="listas-deseos">
+
+            <div class="section-heading">
+                <span class="eyebrow">INTERCAMBIO DE REGALOS</span>
+                <h2>Listas de deseos</h2>
+                <p>
+                    Consulte qué regalos les gustaría recibir
+                    a los participantes de nuestra celebración.
+                </p>
+            </div>
+
+            <div id="publicWishlistMessage" class="message hidden"></div>
+
+            <div id="publicWishlistAccordion" class="wishlist-accordion">
+                <p class="form-note">
+                    Cargando listas de deseos...
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Actividades -->
         <section class="container section" id="actividades">
             <div class="section-heading">
                 <span class="eyebrow">NUESTRAS ACTIVIDADES</span>
@@ -74,7 +99,7 @@
             </div>
 
             <div class="activities-grid">
-                <article class="activity-card" id="monopolyCard">
+                <article class="activity-card">
                     <div class="activity-icon">🎁</div>
                     <h3>Amigo Navideño</h3>
                     <p>
@@ -101,7 +126,9 @@
             </div>
         </section>
 
+        <!-- Formulario de inscripción -->
         <section class="container section registration-section" id="registro">
+
             <div class="section-heading">
                 <span class="eyebrow">FORMULARIO DE INSCRIPCIÓN</span>
                 <h2>Registre sus datos</h2>
@@ -159,6 +186,7 @@
                     Consérvelo para consultar su resultado de
                     Amigo Navideño.
                 </p>
+
             </form>
 
             <div id="successPanel" class="success-card hidden">
@@ -183,15 +211,20 @@
                     Consultar mi resultado
                 </a>
             </div>
+
         </section>
+
     </main>
 
     <footer class="footer">
         <p>Navidad Flia_CC 2026</p>
         <p>Una celebración para compartir en familia.</p>
+        <a href="html/admin.html">Administración</a>
     </footer>
 
     <script type="module" src="js/registro.js"></script>
+    <script type="module" src="js/listas-publicas.js"></script>
+
 </body>
 
 </html>

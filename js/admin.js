@@ -47,6 +47,10 @@ const COLLECTIONS = TEST_MODE
         eventControl: "eventControl"
     };
 
+// Colección pública para mostrar los nombres
+// en el acordeón de listas de deseos.
+const PUBLIC_PARTICIPANTS_COLLECTION = "public_participants";
+
 const EVENT_ID = TEST_MODE
     ? "amigo-navideno-pruebas"
     : "amigo-navideno-2026";
@@ -198,6 +202,31 @@ async function loadParticipants() {
         renderTable(christmasTable, christmasParticipants);
         renderTable(monopolyTable, monopolyParticipants);
 
+        // Sincronizar nombres para el acordeón público.
+        // Esta operación solo se ejecuta en el evento real.
+        if (!TEST_MODE) {
+
+            try {
+
+                await syncPublicParticipants(participants);
+
+            } catch (error) {
+
+                console.error(
+                    "Error sincronizando participantes públicos:",
+                    error
+                );
+
+                alert(
+                    "Los participantes se cargaron correctamente, " +
+                    "pero no fue posible actualizar la colección pública. " +
+                    "Verifique los permisos de Firestore."
+                );
+
+            }
+
+        }
+
     } catch (error) {
 
         console.error("Error al cargar participantes:", error);
@@ -207,6 +236,70 @@ async function loadParticipants() {
         );
 
     }
+
+}
+
+/* ==========================================
+   SINCRONIZAR PARTICIPANTES PÚBLICOS
+========================================== */
+
+async function syncPublicParticipants(participants) {
+
+    const validParticipants = participants.filter(
+        participant =>
+            participant.id &&
+            participant.nombre
+    );
+
+    if (validParticipants.length === 0) {
+        console.log("No hay participantes para sincronizar.");
+        return;
+    }
+
+    // Firestore admite un máximo de 500 operaciones
+    // por lote. Se utilizan grupos de 450 para mantener
+    // un margen de seguridad.
+    const BATCH_LIMIT = 450;
+
+    for (
+        let start = 0;
+        start < validParticipants.length;
+        start += BATCH_LIMIT
+    ) {
+
+        const batch = writeBatch(db);
+
+        const participantsGroup = validParticipants.slice(
+            start,
+            start + BATCH_LIMIT
+        );
+
+        participantsGroup.forEach(participant => {
+
+            const publicParticipantRef = doc(
+                db,
+                PUBLIC_PARTICIPANTS_COLLECTION,
+                participant.id
+            );
+
+            batch.set(
+                publicParticipantRef,
+                {
+                    codigo: participant.id,
+                    nombre: participant.nombre
+                },
+                { merge: true }
+            );
+
+        });
+
+        await batch.commit();
+
+    }
+
+    console.log(
+        `${validParticipants.length} participantes sincronizados en public_participants.`
+    );
 
 }
 

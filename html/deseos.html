@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Registre y administre su lista de deseos de Navidad Flia_CC 2026.">
+    <title>Mi lista de deseos | Navidad Flia_CC 2026</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="brand">🎄 Navidad Flia_CC</a>
+        <nav>
+            <a href="../index.html">Inicio</a>
+            <a href="consultar.html">Consultar resultado</a>
+        </nav>
+    </header>
+
+    <main class="container section">
+
+        <!-- Presentación -->
+        <div class="section-heading">
+            <span class="eyebrow">NAVIDAD 2026</span>
+            <h1>Mi lista de deseos</h1>
+            <p>
+                Registre los regalos que le gustaría recibir
+                durante nuestra celebración navideña.
+            </p>
+        </div>
+
+        <!-- Acceso mediante código -->
+        <section id="loginSection" class="form-card">
+
+            <h2>Ingresar a mi lista</h2>
+
+            <p>
+                Utilice su código de participación para administrar
+                sus regalos.
+            </p>
+
+            <form id="wishlistLoginForm">
+
+                <div class="form-group">
+                    <label for="wishlistCode">Código de participación *</label>
+
+                    <input type="text" id="wishlistCode" placeholder="NV26-XXXXXXXX" maxlength="13" autocomplete="off"
+                        required>
+                </div>
+
+                <div id="loginMessage" class="message hidden"></div>
+
+                <button type="submit" id="loginButton" class="btn btn-primary btn-full">
+                    Ingresar
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Panel personal -->
+        <section id="wishlistPanel" class="hidden">
+
+            <!-- Información del participante -->
+            <div class="form-card">
+
+                <div class="row" style="justify-content: space-between; align-items: center;">
+
+                    <div>
+                        <span class="eyebrow">PARTICIPANTE</span>
+                        <h2 id="participantName">Mi lista</h2>
+                    </div>
+
+                    <button type="button" id="logoutButton" class="btn btn-secondary">
+                        Cerrar sesión
+                    </button>
+
+                </div>
+
+                <p class="form-note">
+                    Su sesión permanecerá activa durante un máximo de 20 minutos.
+                    Al finalizar este tiempo deberá ingresar nuevamente su código.
+                </p>
+
+            </div>
+
+            <!-- Formulario para agregar regalos -->
+            <div class="form-card">
+
+                <h2>🎁 Agregar un deseo</h2>
+
+                <p>
+                    Indique qué regalo le gustaría recibir.
+                    Puede agregar varios elementos a su lista.
+                </p>
+
+                <form id="wishlistForm">
+
+                    <div class="form-group">
+                        <label for="giftTitle">Nombre del regalo *</label>
+
+                        <input type="text" id="giftTitle" maxlength="120" placeholder="Ej. Audífonos Bluetooth"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="giftLink">Enlace de referencia (opcional)</label>
+
+                        <input type="url" id="giftLink" maxlength="500" placeholder="https://ejemplo.com/producto">
+                    </div>
+
+                    <div id="wishlistMessage" class="message hidden"></div>
+
+                    <div class="row" style="gap: 10px; flex-wrap: wrap;">
+
+                        <button type="submit" id="saveGiftButton" class="btn btn-primary">
+                            Agregar regalo
+                        </button>
+
+                        <button type="button" id="cancelEditButton" class="btn btn-secondary hidden">
+                            Cancelar edición
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Listado de deseos propios -->
+            <div class="form-card">
+
+                <h2>Mis regalos deseados</h2>
+
+                <p>
+                    Estos son los regalos que ha registrado en su lista.
+                </p>
+
+                <div id="myWishlist" class="wishlist-list">
+                    <p class="form-note">Cargando su lista de deseos...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Navidad Flia_CC 2026</p>
+        <p>Una celebración para compartir en familia.</p>
+    </footer>
+
+    <script type="module" src="../js/deseos.js"></script>
+
+</body>
+
+</html>
