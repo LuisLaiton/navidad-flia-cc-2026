@@ -307,6 +307,11 @@ async function syncPublicParticipants(participants) {
    MOSTRAR TABLAS
 ========================================== */
 
+
+/* ==========================================
+   MOSTRAR TABLAS
+========================================== */
+
 function renderTable(tableElement, participants) {
 
     const tbody = tableElement.tagName === "TBODY"
@@ -325,7 +330,7 @@ function renderTable(tableElement, participants) {
         const row = document.createElement("tr");
         const cell = document.createElement("td");
 
-        cell.colSpan = 3;
+        cell.colSpan = 4;
         cell.textContent = "No hay participantes registrados.";
 
         row.appendChild(cell);
@@ -338,21 +343,35 @@ function renderTable(tableElement, participants) {
 
         const row = document.createElement("tr");
 
+        // Nombre del participante
         const nameCell = document.createElement("td");
         nameCell.textContent = participant.nombre || "Sin nombre";
 
+        // Celular
         const phoneCell = document.createElement("td");
         phoneCell.textContent = participant.celular || "Sin celular";
 
+        // Código de participación
+        const codeCell = document.createElement("td");
+        codeCell.textContent = participant.codigo || participant.id || "Sin código";
+
+        // Fecha de registro
         const dateCell = document.createElement("td");
         dateCell.textContent = formatDate(participant.fechaRegistro);
 
-        row.append(nameCell, phoneCell, dateCell);
+        row.append(
+            nameCell,
+            phoneCell,
+            codeCell,
+            dateCell
+        );
+
         tbody.appendChild(row);
 
     });
 
 }
+
 
 /* ==========================================
    GENERAR ASIGNACIONES ALEATORIAS
