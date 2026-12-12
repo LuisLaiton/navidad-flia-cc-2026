@@ -18,7 +18,7 @@ import {
 // CONFIGURACIÓN
 // ------------------------------------
 
-const SESSION_DURATION = 20 * 60 * 1000;
+const SESSION_DURATION = 60 * 60 * 1000;
 const SESSION_KEY = "navidadWishlistSession";
 
 const ASSIGNMENTS_COLLECTION = "assignments";
@@ -47,6 +47,15 @@ const cancelEditButton = document.getElementById("cancelEditButton");
 const wishlistMessage = document.getElementById("wishlistMessage");
 
 const myWishlist = document.getElementById("myWishlist");
+
+// ------------------------------------
+// DETECTAR ACTIVIDAD DEL PARTICIPANTE
+// ------------------------------------
+
+wishlistPanel.addEventListener("pointerdown", refreshSession);
+wishlistPanel.addEventListener("keydown", refreshSession);
+wishlistPanel.addEventListener("input", refreshSession);
+wishlistPanel.addEventListener("change", refreshSession);
 
 // ------------------------------------
 // ESTADO
@@ -79,6 +88,19 @@ function saveSession(code, expiresAt) {
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
 
     startSessionTimer(session.expiresAt);
+}
+
+function refreshSession() {
+    const session = getSession();
+
+    if (!session || session.code !== currentCode) {
+        closeSession();
+        return;
+    }
+
+    const newExpiration = Date.now() + SESSION_DURATION;
+
+    saveSession(currentCode, newExpiration);
 }
 
 function startSessionTimer(expiresAt) {
